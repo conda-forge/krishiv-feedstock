@@ -83,8 +83,7 @@ tests:
         - python/tests/
         - python/krishiv/sql/_generated_functions.pyi
         - tests/connect/
-        - tests/fixtures/spark-4.3.0/python-datasource-pushdown/
-        - tests/fixtures/spark-4.2.0/csv-json-corrupt-record/
+        - tests/fixtures/
 
 about:
   homepage: https://krishiv.ai
