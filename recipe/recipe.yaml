@@ -1,7 +1,7 @@
 schema_version: 1
 
 context:
-  version: "0.3.0"
+  version: "0.3.1"
 
 package:
   name: krishiv
@@ -9,7 +9,7 @@ package:
 
 source:
   url: https://github.com/KrishivAI/krishiv-engine/archive/refs/tags/v${{ version }}.tar.gz
-  sha256: 54a7c3eeb666692431f86c26942bfbbe6b20487b598a26c1ec8d9640935e4154
+  sha256: 18f6c5a9c18cb92f70bb6898db72a7ac15bf1624c4404bebb9c28f3d8fcaf80a
 
 build:
   skip: win or (is_abi3 and not is_python_min)
@@ -67,15 +67,9 @@ tests:
   #    script:
   #      - abi3audit $SP_DIR/krishiv/_native*.so -s -v --assume-minimum-abi3 ${{ python_min }}
   - script:
-      - pytest python/tests -v -p no:cacheprovider --import-mode=append
-          --ignore=python/tests/test_notebooks.py
-          --ignore=python/tests/test_docstring_examples.py
-          --ignore=python/tests/test_tpch.py
-          --deselect python/tests/test_global_temp_and_interrupt.py::test_interrupt_tag_cancels_a_long_query_and_spares_others
-          --deselect python/tests/test_python_udf_runtime.py::test_a_failed_query_interrupts_a_call_only_after_the_import_it_is_in
-          --deselect python/tests/test_python_udf_runtime.py::test_a_running_call_of_a_failed_query_is_interrupted
-          --deselect python/tests/test_keyboard_interrupt.py::test_an_interrupt_stops_a_running_query
-         -k "not cloud and not start_local"
+      - pytest python/tests -v -p no:cacheprovider --import-mode=append --ignore=python/tests/test_notebooks.py --ignore=python/tests/test_docstring_examples.py --ignore=python/tests/test_tpch.py --deselect python/tests/test_global_temp_and_interrupt.py::test_interrupt_tag_cancels_a_long_query_and_spares_others 
+        --deselect python/tests/test_python_udf_runtime.py::test_a_failed_query_interrupts_a_call_only_after_the_import_it_is_in --deselect python/tests/test_python_udf_runtime.py::test_a_running_call_of_a_failed_query_is_interrupted --deselect 
+        python/tests/test_keyboard_interrupt.py::test_an_interrupt_stops_a_running_query -k "not cloud and not start_local"
     requirements:
       run:
         - python
@@ -86,11 +80,12 @@ tests:
         - python-duckdb >=1.1
     files:
       source:
+        - Cargo.toml
         - python/tests/
+        - python/PYPI.md
         - python/krishiv/sql/_generated_functions.pyi
         - tests/connect/
-        - tests/fixtures/spark-4.3.0/python-datasource-pushdown/
-        - tests/fixtures/spark-4.2.0/csv-json-corrupt-record/
+        - tests/fixtures/
 
 about:
   homepage: https://krishiv.ai
