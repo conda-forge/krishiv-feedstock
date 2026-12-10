@@ -81,6 +81,7 @@ tests:
     files:
       source:
         - python/tests/
+        - python/PYPI.md
         - python/krishiv/sql/_generated_functions.pyi
         - tests/connect/
         - tests/fixtures/
