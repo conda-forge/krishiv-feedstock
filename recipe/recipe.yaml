@@ -80,6 +80,7 @@ tests:
         - python-duckdb >=1.1
     files:
       source:
+        - Cargo.toml
         - python/tests/
         - python/PYPI.md
         - python/krishiv/sql/_generated_functions.pyi
