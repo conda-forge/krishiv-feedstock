@@ -1,7 +1,7 @@
 schema_version: 1
 
 context:
-  version: "0.3.1"
+  version: "0.3.2"
 
 package:
   name: krishiv
@@ -9,7 +9,7 @@ package:
 
 source:
   url: https://github.com/KrishivAI/krishiv-engine/archive/refs/tags/v${{ version }}.tar.gz
-  sha256: 18f6c5a9c18cb92f70bb6898db72a7ac15bf1624c4404bebb9c28f3d8fcaf80a
+  sha256: c0e58b9a5bb3105afdaa868635306b64d3ffa6ca0e59faf870d3490ede8ec4e3
 
 build:
   skip: win or (is_abi3 and not is_python_min)
